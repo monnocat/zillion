@@ -1,0 +1,56 @@
+[package]
+name = "zillion"
+version = "0.1.0"
+authors = ["monnocat"]
+edition = "2024"
+description = "A small crate to generate the n-th zillion number, according to a modified Conway-Wechsler system."
+repository = "https://github.com/monnocat/zillion"
+license = "MIT"
+keywords = [
+    "conway-wechsler",
+    "zillion",
+    "number-names",
+    "large-numbers",
+    "no-alloc",
+]
+categories = [
+    "command-line-utilities",
+    "mathematics",
+    "no-std::no-alloc",
+    "text-processing",
+    # "value-formatting", #? can be added once full number formatting is implemented
+]
+
+
+[lib]
+
+[[bin]]
+name = "zillion-cli"
+path = "src/main.rs"
+required-features = ["cli"]
+
+
+[features]
+default = ["std"]
+std = []
+cli = ["std", "dep:eyre", "dep:rand"]
+
+
+[dependencies]
+eyre = { version = "0.6.14", default-features = false, features = [
+    "auto-install",
+    "track-caller",
+], optional = true }
+rand = { version = "0.10.5", default-features = false, features = [
+    "thread_rng",
+], optional = true }
+thiserror = { version = "2.0.21", default-features = false }
+
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = true
+incremental = false
+strip = true
+panic = "abort"
