@@ -1,4 +1,2 @@
-- Extended system (e.g. XilliYillion etc.)
 - Full number names (e.g. 123,000,000 -> one hundred twenty three million)
-- Ability to choose a naming system
-- Custom naming systems
+- More naming systems (original CW)

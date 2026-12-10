@@ -1,9 +1,9 @@
 [package]
 name = "zillion"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["monnocat"]
 edition = "2024"
-description = "A small crate to generate the n-th zillion number, according to a modified Conway-Wechsler system"
+description = "A small crate for generating names of the nth -illion number according to a simplified Conway-Wechsler system"
 repository = "https://github.com/monnocat/zillion"
 license = "MIT"
 keywords = [
@@ -25,7 +25,7 @@ categories = [
 [lib]
 
 [[bin]]
-name = "zillion-cli"
+name = "zillion"
 path = "src/main.rs"
 required-features = ["cli"]
 

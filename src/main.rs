@@ -3,13 +3,16 @@ use std::env;
 use eyre::Result;
 
 fn main() -> Result {
-    let args = env::args();
-    let n = args
-        .skip(1)
-        .next()
-        .map_or_else(|| Ok(rand::random_range(1..1000usize)), |s| s.parse())?;
+    let args: Vec<String> = env::args().collect();
+    let n: Option<usize> = args.get(1).map(|s| s.parse()).transpose()?;
 
-    println!("zillion({n}) = {}", zillion::zillion(n as usize)?);
+    if let Some(n) = n {
+        println!("zillion({n}) = {}", zillion::zillion(n as usize)?);
+    } else {
+        let n_digits: u32 = rand::random_range(1..=20);
+        let n: usize = (rand::random::<u64>() as usize) % 10usize.pow(n_digits);
+        println!("zillion({n}) = {}", zillion::zillion(n)?);
+    }
 
     Ok(())
 }

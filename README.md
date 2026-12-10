@@ -1,6 +1,6 @@
 # zillion
 
-A small crate to generate the n-th zillion number, according to a modified Conway-Wechsler system:
+A small crate for generating names of the nth -illion number according to a simplified Conway-Wechsler system:
 
 | **N** | **units**                   | **tens**     | **hundreds**                    |
 | ----- | --------------------------- | ------------ | ------------------------------- |
