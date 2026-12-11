@@ -4,13 +4,13 @@ use eyre::Result;
 
 fn main() -> Result {
     let args: Vec<String> = env::args().collect();
-    let n: Option<usize> = args.get(1).map(|s| s.parse()).transpose()?;
+    let n: Option<u128> = args.get(1).map(|s| s.parse()).transpose()?;
 
     if let Some(n) = n {
-        println!("zillion({n}) = {}", zillion::zillion(n as usize)?);
+        println!("zillion({n}) = {}", zillion::zillion(n)?);
     } else {
-        let n_digits: u32 = rand::random_range(1..=20);
-        let n: usize = (rand::random::<u64>() as usize) % 10usize.pow(n_digits);
+        let n_digits: u32 = rand::random_range(1..=39);
+        let n: u128 = rand::random_range(1..u128::MAX) % 10u128.pow(n_digits);
         println!("zillion({n}) = {}", zillion::zillion(n)?);
     }
 

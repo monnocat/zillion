@@ -1,5 +1,5 @@
 #![warn(missing_docs, clippy::all, clippy::allow_attributes_without_reason)]
-#![doc = include_str!("../README.md")]
+#![doc = include_str!("../README-DOC.md")]
 
 mod error;
 mod functions;
